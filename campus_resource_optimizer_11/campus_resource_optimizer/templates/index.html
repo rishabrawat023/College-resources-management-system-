@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFlow · {{ 'Admin Portal' if current_user.role == 'admin' else 'Student Portal' }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-role="{{ current_user.role }}">
+<div class="ambient-3d" aria-hidden="true">
+  <div class="ambient-orb orb-a"></div>
+  <div class="ambient-orb orb-b"></div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark-3d">C</div>
+      <div>
+        <strong>Campus<span>Flow</span></strong>
+        <small>{{ 'ADMIN PORTAL' if current_user.role == 'admin' else 'STUDENT PORTAL' }}</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+    <button class="nav-item" data-view="resources"><span>▤</span> {{ 'Manage Resources' if current_user.role == 'admin' else 'Available Resources' }}</button>
+    <button class="nav-item" data-view="bookings"><span>▣</span> {{ 'All Bookings' if current_user.role == 'admin' else 'My Bookings' }}</button>
+    <button class="nav-item" data-view="waiting"><span>◷</span> {{ 'Waiting List' if current_user.role == 'admin' else 'My Queue' }}</button>
+
+    <div class="sidebar-bottom">
+      <div class="user-card-3d">
+        <div class="user-card-top">
+          <div class="avatar">{{ current_user.name[:2].upper() }}</div>
+          <div class="user-meta">
+            <b>{{ current_user.name }}</b>
+            <small>@{{ current_user.username }} · {{ current_user.role|title }}</small>
+          </div>
+        </div>
+        {% if current_user.department %}
+        <div class="user-dept">{{ current_user.department }}{% if current_user.student_id %} · {{ current_user.student_id }}{% endif %}</div>
+        {% endif %}
+        <button type="button" class="logout-btn" id="sidebarLogoutBtn">⎋ Sign out</button>
+      </div>
+      <small class="ver-note">CAMPUSFLOW 3D · v2.0</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">
+          <span class="role-chip {{ current_user.role }}">
+            {{ '🛡️ ADMIN CONTROL CENTER' if current_user.role == 'admin' else '🎓 STUDENT SELF-SERVICE' }}
+          </span>
+        </div>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <div class="top-actions">
+        <span class="today" id="todayLabel"></span>
+        <div class="user-pill">
+          <div class="avatar sm">{{ current_user.name[:2].upper() }}</div>
+          <span>{{ current_user.name }}</span>
+        </div>
+        <button type="button" class="secondary-btn logout-top" id="topLogoutBtn" title="Sign out">Sign out</button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- OVERVIEW -->
+    <section class="view active" id="overviewView">
+      <div class="welcome-3d">
+        <div class="welcome-content">
+          <div class="eyebrow light">{{ 'FULL INFRASTRUCTURE GOVERNANCE' if current_user.role == 'admin' else 'SMART CAMPUS BOOKING' }}</div>
+          <h2>{{ 'Control every campus space in real time.' if current_user.role == 'admin' else 'Find & reserve your ideal campus space.' }}</h2>
+          <p>
+            {{ 'Add facilities, update room details, toggle live availability, and manage all campus schedules.' if current_user.role == 'admin' else 'Explore available classrooms, labs, and halls, inspect room details, and track your bookings.' }}
+          </p>
+          <div class="welcome-cta">
+            <button type="button" class="hero-btn" data-go="resources">Browse Resources →</button>
+            <button type="button" class="hero-btn ghost" id="heroBookBtn">＋ Quick Book</button>
+          </div>
+        </div>
+        <div class="welcome-cube-scene" aria-hidden="true">
+          <div class="iso-cube">
+            <div class="face f1"></div>
+            <div class="face f2"></div>
+            <div class="face f3"></div>
+            <div class="face f4"></div>
+            <div class="face f5"></div>
+            <div class="face f6"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card card-3d">
+          <div class="stat-top"><span>{{ 'Total resources' if current_user.role == 'admin' else 'Available spaces' }}</span><i>▤</i></div>
+          <strong id="statResources">—</strong>
+          <small>{{ 'All registered facilities' if current_user.role == 'admin' else 'Open for booking now' }}</small>
+        </article>
+        <article class="stat-card card-3d">
+          <div class="stat-top"><span>{{ 'Active bookings' if current_user.role == 'admin' else 'My bookings' }}</span><i>▣</i></div>
+          <strong id="statBookings">—</strong>
+          <small>{{ 'Confirmed campus-wide' if current_user.role == 'admin' else 'Your confirmed slots' }}</small>
+        </article>
+        <article class="stat-card card-3d">
+          <div class="stat-top"><span>{{ 'Waiting list' if current_user.role == 'admin' else 'My queue requests' }}</span><i>◷</i></div>
+          <strong id="statWaiting">—</strong>
+          <small>FIFO priority queue</small>
+        </article>
+        <article class="stat-card card-3d">
+          <div class="stat-top"><span>{{ 'Available spaces' if current_user.role == 'admin' else 'Ready to reserve' }}</span><i>✓</i></div>
+          <strong id="statAvailable">—</strong>
+          <small id="statAvailNote">Currently bookable</small>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h3>{{ 'Resource distribution' if current_user.role == 'admin' else 'Available by category' }}</h3>
+          <p>{{ 'All campus facilities by category' if current_user.role == 'admin' else 'Bookable spaces grouped by type' }}</p>
+        </div>
+        <button class="text-btn" data-go="resources">View resources →</button>
+      </div>
+      <div class="distribution-grid" id="distribution"></div>
+
+      <div class="section-heading">
+        <div>
+          <h3>{{ 'Recent campus bookings' if current_user.role == 'admin' else 'My recent bookings' }}</h3>
+          <p>{{ 'Latest confirmed reservations across campus' if current_user.role == 'admin' else 'Your latest confirmed reservations' }}</p>
+        </div>
+        <button class="text-btn" data-go="bookings">{{ 'Manage bookings →' if current_user.role == 'admin' else 'View my bookings →' }}</button>
+      </div>
+      <div class="panel table-panel card-3d-flat">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>RESOURCE</th><th>BOOKED BY</th><th>DATE</th><th>TIME</th><th>PURPOSE</th></tr>
+            </thead>
+            <tbody id="recentRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="view" id="resourcesView">
+      <div class="section-heading page-section">
+        <div>
+          <h3>{{ 'Campus resources' if current_user.role == 'admin' else 'Available campus resources' }}</h3>
+          <p>{{ 'Add, edit, toggle availability, and book campus facilities.' if current_user.role == 'admin' else 'Check room specifications, view free slots, and reserve available facilities.' }}</p>
+        </div>
+        <div class="head-btns">
+          <button class="secondary-btn" id="resourcesBookBtn">＋ Book space</button>
+          {% if current_user.role == 'admin' %}
+          <button class="primary-btn" id="addResourceBtn">＋ Add resource</button>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">⌕ <input id="resourceSearch" placeholder="Search by name, ID or location..."></div>
+        <select id="typeFilter">
+          <option value="">All resource types</option>
+          <option>Classroom</option>
+          <option>Computer Lab</option>
+          <option>Seminar Hall</option>
+          <option>Auditorium</option>
+        </select>
+        {% if current_user.role == 'admin' %}
+        <select id="availabilityFilter">
+          <option value="">All availability</option>
+          <option value="Available">Available</option>
+          <option value="Maintenance">Maintenance</option>
+          <option value="Unavailable">Unavailable</option>
+        </select>
+        {% endif %}
+        <select id="sortFilter">
+          <option value="name">Sort: Name</option>
+          <option value="capacity">Sort: Capacity</option>
+        </select>
+      </div>
+      <div class="resource-grid" id="resourceGrid"></div>
+    </section>
+
+    <!-- BOOKINGS -->
+    <section class="view" id="bookingsView">
+      <div class="section-heading page-section">
+        <div>
+          <h3>{{ 'Booking management' if current_user.role == 'admin' else 'My bookings' }}</h3>
+          <p>{{ 'Reserve campus spaces and oversee all scheduled slots.' if current_user.role == 'admin' else 'View and manage your confirmed campus resource reservations.' }}</p>
+        </div>
+        <button class="primary-btn" id="newBookingBtn">＋ New booking</button>
+      </div>
+      <div class="panel card-3d-flat">
+        <div class="panel-title">
+          <div>
+            <b>{{ 'All confirmed bookings' if current_user.role == 'admin' else 'Your confirmed bookings' }}</b>
+            <small>{{ 'Manage scheduled reservations across campus' if current_user.role == 'admin' else 'Only bookings created by your account are shown here' }}</small>
+          </div>
+          <span class="soft-pill" id="bookingCount">0 bookings</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>RESOURCE</th><th>BOOKED BY</th><th>DATE</th><th>TIME</th><th>PURPOSE</th><th></th></tr>
+            </thead>
+            <tbody id="bookingRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAITING LIST -->
+    <section class="view" id="waitingView">
+      <div class="section-heading page-section">
+        <div>
+          <h3>{{ 'FIFO waiting list' if current_user.role == 'admin' else 'My waiting list' }}</h3>
+          <p>Requests are automatically promoted in First-In, First-Out order when a slot opens.</p>
+        </div>
+        <span class="soft-pill" id="waitingCount">0 requests</span>
+      </div>
+      <div class="info-banner">
+        <span>ⓘ</span>
+        <div>
+          <b>First in, first out</b>
+          <p>When a booking is cancelled, the first eligible waiting request for that resource and time slot is automatically confirmed.</p>
+        </div>
+      </div>
+      <div class="panel card-3d-flat">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>QUEUE</th><th>RESOURCE</th><th>REQUESTED BY</th><th>DATE</th><th>TIME</th><th>PURPOSE</th><th></th></tr>
+            </thead>
+            <tbody id="waitingRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ADMIN ONLY: Add / Edit Resource Modal -->
+{% if current_user.role == 'admin' %}
+<div class="modal-backdrop" id="resourceModal">
+  <div class="modal modal-3d">
+    <div class="modal-head">
+      <div><div class="eyebrow">FACILITY DETAILS</div><h3 id="resourceModalTitle">Add resource</h3></div>
+      <button class="close-btn" data-close="resourceModal">×</button>
+    </div>
+    <form id="resourceForm">
+      <input type="hidden" id="resourceId">
+      <div class="form-grid">
+        <label class="full">Resource name<input id="rName" required placeholder="e.g. A-Block Room 101"></label>
+        <label>Resource type
+          <select id="rType" required>
+            <option>Classroom</option><option>Computer Lab</option><option>Seminar Hall</option><option>Auditorium</option>
+          </select>
+        </label>
+        <label>Capacity<input id="rCapacity" type="number" min="1" required placeholder="60"></label>
+        <label class="full">Location<input id="rLocation" required placeholder="Building, floor or campus area"></label>
+        <label>Number of PCs<input id="rPcs" type="number" min="0" value="0"></label>
+        <label>Availability status
+          <select id="rAvailabilityStatus" required>
+            <option value="Available">Available</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Unavailable">Unavailable</option>
+          </select>
+        </label>
+        <label class="full">Availability note (optional)<input id="rAvailabilityNote" placeholder="e.g. Open for lectures / Projector upgrade in progress"></label>
+        <div class="checks">
+          <label><input id="rSmartboard" type="checkbox"> Smartboard</label>
+          <label><input id="rProjector" type="checkbox" checked> Projector</label>
+          <label><input id="rAc" type="checkbox"> AC available</label>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" data-close="resourceModal">Cancel</button>
+        <button class="primary-btn">Save resource</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ADMIN ONLY: Availability Manager Modal -->
+<div class="modal-backdrop" id="availabilityModal">
+  <div class="modal modal-3d">
+    <div class="modal-head">
+      <div><div class="eyebrow">AVAILABILITY CONTROL</div><h3 id="availModalTitle">Manage availability</h3></div>
+      <button class="close-btn" data-close="availabilityModal">×</button>
+    </div>
+    <form id="availabilityForm">
+      <input type="hidden" id="availResourceId">
+      <div class="avail-status-pills" id="availStatusPills">
+        <button type="button" class="status-choice" data-status="Available">✓ Available</button>
+        <button type="button" class="status-choice" data-status="Maintenance">🛠 Maintenance</button>
+        <button type="button" class="status-choice" data-status="Unavailable">✕ Unavailable</button>
+      </div>
+      <div class="form-grid">
+        <label class="full">Status note / reason (visible to students when available)
+          <input id="availNoteInput" placeholder="e.g. Scheduled AC maintenance until Monday">
+        </label>
+      </div>
+      <p class="form-note">Setting a resource to Maintenance or Unavailable hides it from student booking views and prevents new reservations until marked Available again.</p>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" data-close="availabilityModal">Cancel</button>
+        <button class="primary-btn">Update availability</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<!-- BOTH ROLES: Resource Details & Schedule Modal -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal modal-3d detail-modal">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" id="detailType">RESOURCE DETAILS</div>
+        <h3 id="detailName">Resource Name</h3>
+      </div>
+      <button class="close-btn" data-close="detailModal">×</button>
+    </div>
+    <div id="detailBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="secondary-btn" data-close="detailModal">Close</button>
+      <button type="button" class="primary-btn" id="detailBookBtn">Book this resource</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTH ROLES: New Booking Modal -->
+<div class="modal-backdrop" id="bookingModal">
+  <div class="modal modal-3d">
+    <div class="modal-head">
+      <div><div class="eyebrow">RESERVATION DETAILS</div><h3>New booking</h3></div>
+      <button class="close-btn" data-close="bookingModal">×</button>
+    </div>
+    <form id="bookingForm">
+      <div class="form-grid">
+        <label class="full">Select available resource<select id="bResource" required></select></label>
+        <label>Booked by<input id="bName" required value="{{ current_user.name }}" {{ 'readonly' if current_user.role == 'student' else '' }} placeholder="Name / department"></label>
+        <label>Purpose<input id="bPurpose" required placeholder="Lecture, study session, lab..."></label>
+        <label>Date<input id="bDate" type="date" required></label>
+        <label>Start time<input id="bStart" type="time" required></label>
+        <label class="full">End time<input id="bEnd" type="time" required></label>
+      </div>
+      <p class="form-note">If the selected time overlaps an existing booking, your request will be added to the FIFO waiting list.</p>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" data-close="bookingModal">Cancel</button>
+        <button class="primary-btn">Submit booking</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  window.CURRENT_USER = {{ current_user | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

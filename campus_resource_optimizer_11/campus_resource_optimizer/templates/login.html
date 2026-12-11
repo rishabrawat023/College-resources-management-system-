@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In · CampusFlow 3D Resource Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body data-role="student">
+  <!-- 3D Ambient Space -->
+  <div class="scene-bg" aria-hidden="true">
+    <div class="grid-floor"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="prism prism-1"></div>
+    <div class="prism prism-2"></div>
+    <div class="prism prism-3"></div>
+  </div>
+
+  <main class="login-shell">
+    <!-- Left 3D Showcase Panel -->
+    <section class="showcase-pane">
+      <div class="brand-lockup">
+        <div class="brand-cube">
+          <div class="cube-face front">C</div>
+          <div class="cube-face top"></div>
+          <div class="cube-face right"></div>
+        </div>
+        <div>
+          <strong>Campus<span>Flow</span></strong>
+          <small>SMART CAMPUS RESOURCE OPTIMIZER</small>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="pill-badge" id="portalBadge">
+          <span class="dot"></span>
+          <span id="portalBadgeText">STUDENT ACCESS PORTAL</span>
+        </div>
+        <h1>Reserve smarter.<br>Manage every space in <span>3D clarity</span>.</h1>
+        <p id="portalSubtitle">
+          Discover available classrooms, computer labs, seminar halls, and auditoriums — inspect real-time room details and book your slot effortlessly.
+        </p>
+      </div>
+
+      <!-- Interactive 3D Floating Stack -->
+      <div class="tilt-stage" id="tiltStage">
+        <div class="card-3d-stack">
+          <div class="glass-layer back-layer"></div>
+          <div class="glass-layer mid-layer">
+            <div class="mini-row"><span>A-Block Room 101</span><b class="tag-ok">Available</b></div>
+            <div class="mini-row"><span>Computer Lab 1 · 40 PCs</span><b class="tag-ok">Available</b></div>
+            <div class="mini-row"><span>Main Auditorium · 350 Seats</span><b class="tag-blue">Bookable</b></div>
+          </div>
+          <div class="glass-layer front-layer" id="rolePreviewCard">
+            <div class="preview-head">
+              <span class="preview-icon" id="previewIcon">🎓</span>
+              <div>
+                <strong id="previewTitle">Student Capabilities</strong>
+                <small id="previewDesc">Self-service campus space booking</small>
+              </div>
+            </div>
+            <ul class="capability-list" id="capabilityList">
+              <li><span>✓</span> View all currently available resources</li>
+              <li><span>✓</span> Check room specs, capacity &amp; live time slots</li>
+              <li><span>✓</span> Book available spaces or join FIFO queue</li>
+              <li><span>✓</span> View and manage your own reservations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right 3D Auth Card -->
+    <section class="auth-pane">
+      <div class="auth-card" id="authCard">
+        <div class="auth-card-glow"></div>
+
+        <!-- Role Switcher: Student Login vs Admin Login -->
+        <div class="role-switcher" role="tablist" aria-label="Login Portal">
+          <div class="switcher-slider" id="switcherSlider"></div>
+          <button type="button" class="role-tab active" data-role="student" role="tab" aria-selected="true">
+            <span class="tab-icon">🎓</span>
+            <span>Student Login</span>
+          </button>
+          <button type="button" class="role-tab" data-role="admin" role="tab" aria-selected="false">
+            <span class="tab-icon">🛡️</span>
+            <span>Admin Login</span>
+          </button>
+        </div>
+
+        <div class="auth-header">
+          <h2 id="authHeading">Welcome back, Student</h2>
+          <p id="authSubtext">Sign in with your student account to browse & book campus resources.</p>
+        </div>
+
+        <div class="alert-box" id="authAlert" role="alert" hidden></div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="auth-form" autocomplete="on">
+          <div class="field">
+            <label for="loginUsername">Username</label>
+            <div class="input-3d">
+              <span class="field-icon">@</span>
+              <input id="loginUsername" name="username" type="text" required placeholder="Enter your username" autocomplete="username">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="input-3d">
+              <span class="field-icon">🔒</span>
+              <input id="loginPassword" name="password" type="password" required placeholder="Enter your password" autocomplete="current-password">
+              <button type="button" class="eye-btn" data-toggle-pw="loginPassword" aria-label="Toggle password visibility">👁</button>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-3d" id="loginSubmitBtn">
+            <span class="btn-label">Sign in as Student</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+
+        <!-- Student Registration Form (hidden by default) -->
+        <form id="registerForm" class="auth-form" hidden>
+          <div class="field-grid">
+            <div class="field">
+              <label for="regName">Full Name</label>
+              <div class="input-3d">
+                <input id="regName" type="text" required placeholder="e.g. Aarav Patel">
+              </div>
+            </div>
+            <div class="field">
+              <label for="regDept">Department</label>
+              <div class="input-3d">
+                <input id="regDept" type="text" placeholder="e.g. CSE / IT">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="regStudentId">Student ID</label>
+              <div class="input-3d">
+                <input id="regStudentId" type="text" placeholder="e.g. STU202699">
+              </div>
+            </div>
+            <div class="field">
+              <label for="regUsername">Username</label>
+              <div class="input-3d">
+                <input id="regUsername" type="text" required placeholder="min 3 chars">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <div class="input-3d">
+              <span class="field-icon">🔒</span>
+              <input id="regPassword" type="password" required minlength="6" placeholder="At least 6 characters">
+              <button type="button" class="eye-btn" data-toggle-pw="regPassword" aria-label="Toggle password visibility">👁</button>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-3d" id="registerSubmitBtn">
+            <span class="btn-label">Create Student Account</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+
+        <!-- Mode Toggle (Student Sign Up) -->
+        <div class="auth-footer-toggle" id="registerToggleRow">
+          <span id="registerPrompt">New student on campus?</span>
+          <button type="button" class="link-btn" id="toggleRegisterBtn">Create Student Account</button>
+        </div>
+
+        <!-- Quick Demo Credentials -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <span>⚡ Quick Demo Credentials</span>
+            <small>Click to auto-fill</small>
+          </div>
+          <div class="demo-actions">
+            <button type="button" class="demo-chip" id="fillStudentDemo">
+              <b>🎓 Student</b>
+              <span>student / student123</span>
+            </button>
+            <button type="button" class="demo-chip admin" id="fillAdminDemo">
+              <b>🛡️ Admin</b>
+              <span>admin / admin123</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

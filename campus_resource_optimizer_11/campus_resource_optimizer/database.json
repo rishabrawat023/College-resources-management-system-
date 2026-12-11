@@ -1,0 +1,181 @@
+{
+  "resources": [
+    {
+      "id": "R001",
+      "name": "A-Block Room 101",
+      "type": "Classroom",
+      "capacity": 60,
+      "location": "A Block, First Floor",
+      "smartboard": true,
+      "projector": true,
+      "pcs": 0,
+      "ac": true,
+      "availability_status": "Available",
+      "available": true,
+      "availability_note": ""
+    },
+    {
+      "id": "R002",
+      "name": "Computer Lab 1",
+      "type": "Computer Lab",
+      "capacity": 40,
+      "location": "IT Block, Ground Floor",
+      "smartboard": false,
+      "projector": true,
+      "pcs": 40,
+      "ac": true,
+      "availability_status": "Available",
+      "available": true,
+      "availability_note": ""
+    },
+    {
+      "id": "R003",
+      "name": "Seminar Hall",
+      "type": "Seminar Hall",
+      "capacity": 120,
+      "location": "Admin Block, Second Floor",
+      "smartboard": true,
+      "projector": true,
+      "pcs": 0,
+      "ac": true,
+      "availability_status": "Available",
+      "available": true,
+      "availability_note": ""
+    },
+    {
+      "id": "R004",
+      "name": "Main Auditorium",
+      "type": "Auditorium",
+      "capacity": 350,
+      "location": "Central Campus",
+      "smartboard": false,
+      "projector": true,
+      "pcs": 0,
+      "ac": true,
+      "availability_status": "Available",
+      "available": true,
+      "availability_note": ""
+    },
+    {
+      "id": "R005",
+      "name": "B-Block Room 204",
+      "type": "Classroom",
+      "capacity": 45,
+      "location": "B Block, Second Floor",
+      "smartboard": false,
+      "projector": true,
+      "pcs": 0,
+      "ac": false,
+      "availability_status": "Available",
+      "available": true,
+      "availability_note": ""
+    },
+    {
+      "id": "RF38045F",
+      "name": "CR-01",
+      "type": "Classroom",
+      "capacity": 80,
+      "location": "CSIT",
+      "smartboard": true,
+      "projector": true,
+      "pcs": 0,
+      "ac": false,
+      "availability_status": "Available",
+      "available": true,
+      "availability_note": ""
+    },
+    {
+      "id": "RBBA88A6",
+      "name": "CR-04",
+      "type": "Classroom",
+      "capacity": 60,
+      "location": "CSIT",
+      "smartboard": true,
+      "projector": true,
+      "pcs": 0,
+      "ac": false,
+      "availability_status": "Available",
+      "available": true,
+      "availability_note": ""
+    }
+  ],
+  "bookings": [
+    {
+      "resource_id": "R001",
+      "resource_name": "A-Block Room 101",
+      "booked_by": "RISHABH",
+      "purpose": "EXAM",
+      "date": "2026-11-18",
+      "start_time": "15:10",
+      "end_time": "16:05",
+      "id": "BEF685E6"
+    },
+    {
+      "id": "B002BF84",
+      "resource_id": "RF38045F",
+      "resource_name": "CR-01",
+      "booked_by": "Dr. Arvind Mehta",
+      "user_id": "U_ADMIN1",
+      "username": "admin",
+      "booked_by_role": "admin",
+      "purpose": "ml class",
+      "date": "2026-12-11",
+      "start_time": "16:50",
+      "end_time": "17:50"
+    }
+  ],
+  "waiting_list": [
+    {
+      "id": "BBE3344F",
+      "resource_id": "RF38045F",
+      "resource_name": "CR-01",
+      "booked_by": "Rishabh Sharma",
+      "user_id": "U_STU001",
+      "username": "student",
+      "booked_by_role": "student",
+      "purpose": "ai class",
+      "date": "2026-12-11",
+      "start_time": "16:51",
+      "end_time": "17:51",
+      "requested_at": "2026-12-11T16:51:46"
+    }
+  ],
+  "users": [
+    {
+      "id": "U_ADMIN1",
+      "username": "admin",
+      "name": "Dr. Arvind Mehta",
+      "role": "admin",
+      "student_id": "",
+      "department": "Campus Administration",
+      "password_hash": "scrypt:32768:8:1$bQ6d5w5c3BRxYg9u$cd31427d966dae2ed5ac88ea337febabfbf6fd5d55bbde9042e38643765d9c9991bcd55b28720b08e85f0b12d1319e763ab6f444d79a0cee1ab89ad48fbdce70"
+    },
+    {
+      "id": "U_STU001",
+      "username": "student",
+      "name": "Rishabh Sharma",
+      "role": "student",
+      "student_id": "STU202601",
+      "department": "CSIT",
+      "password_hash": "scrypt:32768:8:1$KZIPtbGGWpITSPZj$808610308a1e181b5885822aab0ed43c57b4d51029a52991c4971ddf1325b83423e8273b5fba9400a3f765ca200d1f2eb67857097485f54a6430132ef3d73cfc"
+    },
+    {
+      "id": "U_STU002",
+      "username": "ananya",
+      "name": "Ananya Verma",
+      "role": "student",
+      "student_id": "STU202602",
+      "department": "ECE",
+      "password_hash": "scrypt:32768:8:1$VzhWY4u4a2mWtRye$c3201932f56615ea5ed1522892e54b8ab1e9c371cd9fdf7b40ede1123c971cbc1e92d2f39a4c00baae42f5ce5e86829fdeb276c539aaeb7890b4b7dde5780f39"
+    },
+    {
+      "id": "U_609A18F",
+      "username": "rrr",
+      "name": "Rishabh",
+      "role": "student",
+      "student_id": "2106263",
+      "department": "CS-IT",
+      "password_hash": "scrypt:32768:8:1$Tt0iOfX254f6fv3M$3ab1dad73e03ce519dc8a84cf8aeae49bce20ea57453a1c922457eb6b5ecf2996f61ddab5e73f2a106b5eb74e2a5bd872c8f563f0f3359155a1de69cc5c6bd8b"
+    }
+  ]
+}
