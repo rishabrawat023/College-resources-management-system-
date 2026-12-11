@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookings &amp; Waiting Lists | Smart College Resource Management System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+  <div class="aura-orb aura-orb-1"></div>
+  <div class="aura-orb aura-orb-2"></div>
+
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-icon">3D</span>
+          <span>Smart Campus <span class="brand-subtitle">Resource Engine</span></span>
+        </a>
+        <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle menu">☰</button>
+        <div id="nav-links" class="nav-links">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/resources.html" class="nav-link">Explore Resources</a>
+          <a href="/dashboard.html" id="nav-dashboard-link" class="nav-link">Dashboard</a>
+          <a href="/bookings.html" id="nav-bookings-link" class="nav-link active">Bookings</a>
+          <a href="/admin.html" id="nav-admin-link" class="nav-link" style="display:none;">Admin Panel</a>
+        </div>
+        <div id="nav-actions" class="nav-actions"></div>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <h1 class="section-title">Resource Booking &amp; Conflict Guard</h1>
+            <p class="section-subtitle">
+              Submit reservations with automated time-overlap conflict checking, capacity validation, and FIFO queue fallback.
+            </p>
+          </div>
+          <a href="/resources.html" class="btn btn-secondary btn-sm">Browse All Spaces</a>
+        </div>
+
+        <div class="grid-2 gsap-reveal" style="align-items:start;margin-bottom:2rem;">
+          <!-- New Booking Request Card -->
+          <div class="glass-card">
+            <h2 style="font-size:1.3rem;margin-bottom:1rem;">Request a Resource Slot</h2>
+            <div id="booking-feedback"></div>
+            <div id="slot-availability-preview"></div>
+
+            <form id="booking-form">
+              <div class="form-group">
+                <label class="form-label" for="booking-resource">Select Resource</label>
+                <select id="booking-resource" class="form-control" required>
+                  <option value="">Loading resources...</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="booking-date">Booking Date</label>
+                  <input type="date" id="booking-date" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="booking-attendees">Expected Attendees</label>
+                  <input type="number" id="booking-attendees" class="form-control" min="1" value="30" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="booking-start">Start Time</label>
+                  <input type="time" id="booking-start" class="form-control" value="10:00" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="booking-end">End Time</label>
+                  <input type="time" id="booking-end" class="form-control" value="12:00" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-purpose">Purpose of Booking</label>
+                <textarea id="booking-purpose" class="form-control" rows="3" placeholder="e.g., Distributed Systems Lab Demo / Robotics Club Workshop" required minlength="3"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Submit Booking Request</button>
+            </form>
+          </div>
+
+          <!-- Waiting List Queue Card -->
+          <div class="glass-card">
+            <h2 style="font-size:1.3rem;margin-bottom:0.35rem;">My Waiting List Queues</h2>
+            <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:1rem;">
+              Managed via Python <code>collections.deque</code> FIFO queue when resources are unavailable or slots are full.
+            </p>
+            <div id="my-waitlist-container">Loading queues...</div>
+          </div>
+        </div>
+
+        <!-- My Bookings History Table -->
+        <div class="glass-card gsap-reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;margin-bottom:1rem;">
+            <h2 style="font-size:1.3rem;">My Booking Requests &amp; Reservations</h2>
+            <select id="booking-status-filter" class="form-control" style="max-width:210px;">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Resource</th>
+                  <th>Date &amp; Time</th>
+                  <th>Purpose</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="my-bookings-tbody">
+                <tr><td colspan="6" style="text-align:center;color:var(--text-secondary);">Loading bookings...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Smart College Resource Management System</span>
+        <span>Automated Conflict Detection &amp; Deque Queues</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="/js/three-scene.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/bookings.js"></script>
+</body>
+</html>

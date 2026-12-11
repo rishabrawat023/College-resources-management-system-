@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Smart College Resource Management System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+  <div class="aura-orb aura-orb-1"></div>
+  <div class="aura-orb aura-orb-2"></div>
+
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-icon">3D</span>
+          <span>Smart Campus <span class="brand-subtitle">Admin Console</span></span>
+        </a>
+        <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle menu">☰</button>
+        <div id="nav-links" class="nav-links">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/resources.html" class="nav-link">Explore Resources</a>
+          <a href="/dashboard.html" id="nav-dashboard-link" class="nav-link">Dashboard</a>
+          <a href="/bookings.html" id="nav-bookings-link" class="nav-link">Bookings</a>
+          <a href="/admin.html" id="nav-admin-link" class="nav-link active">Admin Panel</a>
+        </div>
+        <div id="nav-actions" class="nav-actions"></div>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <h1 class="section-title">Administrator Control Center</h1>
+            <p class="section-subtitle">Manage campus inventory, approve bookings, monitor utilization, and oversee students.</p>
+          </div>
+        </div>
+
+        <!-- Admin KPI Cards -->
+        <div class="grid-4 gsap-reveal" style="margin-bottom:1.75rem;">
+          <div class="glass-card stat-card tilt-card">
+            <div class="stat-card-top">
+              <span class="stat-label">Total Resources</span>
+              <span class="stat-icon-badge">🏢</span>
+            </div>
+            <div class="stat-number" id="adm-total-resources">0</div>
+          </div>
+
+          <div class="glass-card stat-card tilt-card">
+            <div class="stat-card-top">
+              <span class="stat-label">Pending Approvals</span>
+              <span class="stat-icon-badge">🔔</span>
+            </div>
+            <div class="stat-number" id="adm-pending-bookings">0</div>
+          </div>
+
+          <div class="glass-card stat-card tilt-card">
+            <div class="stat-card-top">
+              <span class="stat-label">Registered Students</span>
+              <span class="stat-icon-badge">🎓</span>
+            </div>
+            <div class="stat-number" id="adm-total-students">0</div>
+          </div>
+
+          <div class="glass-card stat-card tilt-card">
+            <div class="stat-card-top">
+              <span class="stat-label">Waitlist Queue Size</span>
+              <span class="stat-icon-badge">📋</span>
+            </div>
+            <div class="stat-number" id="adm-waitlist-count">0</div>
+          </div>
+        </div>
+
+        <!-- Add New Resource + Resource Utilization -->
+        <div class="grid-2 gsap-reveal" style="align-items:start;margin-bottom:1.75rem;">
+          <div class="glass-card">
+            <h2 style="font-size:1.25rem;margin-bottom:1rem;">Add New Campus Resource</h2>
+            <form id="admin-add-resource-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-res-name">Resource Name</label>
+                  <input type="text" id="new-res-name" class="form-control" placeholder="e.g., AI Innovation Lab 4" required minlength="2" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-res-type">Resource Type</label>
+                  <select id="new-res-type" class="form-control" required>
+                    <option value="Classroom">Classroom</option>
+                    <option value="Computer Lab">Computer Lab</option>
+                    <option value="Seminar Hall">Seminar Hall</option>
+                    <option value="Auditorium">Auditorium</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-res-building">Building Name</label>
+                  <input type="text" id="new-res-building" class="form-control" placeholder="Tech Innovation Block" required minlength="2" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-res-floor">Floor</label>
+                  <input type="text" id="new-res-floor" class="form-control" placeholder="2nd Floor" value="1st Floor" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-res-capacity">Capacity</label>
+                  <input type="number" id="new-res-capacity" class="form-control" min="1" value="50" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-res-status">Availability Status</label>
+                  <select id="new-res-status" class="form-control">
+                    <option value="Available">Available</option>
+                    <option value="Unavailable">Unavailable</option>
+                    <option value="Maintenance">Maintenance</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="new-res-facilities">Facilities (Comma-separated)</label>
+                <input type="text" id="new-res-facilities" class="form-control" placeholder="AC, Projector, Smartboard, Computers" value="AC, Projector, Smartboard" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="new-res-desc">Description</label>
+                <input type="text" id="new-res-desc" class="form-control" placeholder="Brief summary of room capabilities..." />
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">+ Add Resource</button>
+            </form>
+          </div>
+
+          <div class="glass-card">
+            <h2 style="font-size:1.25rem;margin-bottom:1rem;">Overall Resource Utilization</h2>
+            <div id="admin-utilization-list" style="max-height:430px;overflow-y:auto;padding-right:0.35rem;">Loading utilization...</div>
+          </div>
+        </div>
+
+        <!-- Manage Bookings -->
+        <div class="glass-card gsap-reveal" style="margin-bottom:1.75rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;margin-bottom:1rem;">
+            <h2 style="font-size:1.25rem;">All Campus Bookings &amp; Approvals</h2>
+            <select id="admin-booking-filter" class="form-control" style="max-width:210px;">
+              <option value="all">All Bookings</option>
+              <option value="Pending">Pending Only</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student</th>
+                  <th>Resource &amp; Slot</th>
+                  <th>Purpose</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Manage Resources Inventory -->
+        <div class="glass-card gsap-reveal" style="margin-bottom:1.75rem;">
+          <h2 style="font-size:1.25rem;margin-bottom:1rem;">Resource Inventory Management</h2>
+          <div class="table-wrap">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name &amp; Building</th>
+                  <th>Type</th>
+                  <th>Capacity</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-resources-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Waiting Lists & Student Directory -->
+        <div class="grid-2 gsap-reveal" style="align-items:start;">
+          <div class="glass-card">
+            <h2 style="font-size:1.25rem;margin-bottom:1rem;">Waiting List Queues (collections.deque)</h2>
+            <div id="admin-waitlist-container">Loading waiting lists...</div>
+          </div>
+
+          <div class="glass-card">
+            <h2 style="font-size:1.25rem;margin-bottom:1rem;">Registered Students</h2>
+            <div class="table-wrap">
+              <table class="glass-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Dept</th>
+                    <th>Bookings</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Edit Resource Modal -->
+    <div id="edit-resource-modal" class="modal-backdrop">
+      <div class="modal-panel" style="max-width:540px;">
+        <div class="modal-header">
+          <h3 style="color:var(--accent-cyan);">Update Resource Details</h3>
+          <button id="edit-resource-close" class="modal-close" aria-label="Close">×</button>
+        </div>
+        <form id="admin-edit-resource-form">
+          <input type="hidden" id="edit-res-id" />
+          <div class="form-group">
+            <label class="form-label" for="edit-res-name">Name</label>
+            <input type="text" id="edit-res-name" class="form-control" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="edit-res-type">Type</label>
+              <select id="edit-res-type" class="form-control">
+                <option value="Classroom">Classroom</option>
+                <option value="Computer Lab">Computer Lab</option>
+                <option value="Seminar Hall">Seminar Hall</option>
+                <option value="Auditorium">Auditorium</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-res-capacity">Capacity</label>
+              <input type="number" id="edit-res-capacity" class="form-control" min="1" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="edit-res-building">Building</label>
+              <input type="text" id="edit-res-building" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-res-status">Status</label>
+              <select id="edit-res-status" class="form-control">
+                <option value="Available">Available</option>
+                <option value="Unavailable">Unavailable</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-res-facilities">Facilities</label>
+            <input type="text" id="edit-res-facilities" class="form-control" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Smart College Resource Management System</span>
+        <span>Admin Governance &amp; Utilization Console</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="/js/three-scene.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

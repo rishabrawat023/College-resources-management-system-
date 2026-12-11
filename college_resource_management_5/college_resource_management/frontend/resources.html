@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Resources | Smart College Resource Management System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+  <div class="aura-orb aura-orb-1"></div>
+  <div class="aura-orb aura-orb-2"></div>
+
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-icon">3D</span>
+          <span>Smart Campus <span class="brand-subtitle">Resource Engine</span></span>
+        </a>
+        <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle menu">☰</button>
+        <div id="nav-links" class="nav-links">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/resources.html" class="nav-link active">Explore Resources</a>
+          <a href="/dashboard.html" id="nav-dashboard-link" class="nav-link" style="display:none;">Dashboard</a>
+          <a href="/bookings.html" id="nav-bookings-link" class="nav-link" style="display:none;">Bookings</a>
+          <a href="/admin.html" id="nav-admin-link" class="nav-link" style="display:none;">Admin Panel</a>
+        </div>
+        <div id="nav-actions" class="nav-actions"></div>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <div>
+            <h1 class="section-title">Campus Resource Explorer</h1>
+            <p class="section-subtitle">
+              Search with Linear Search, filter by space category, sort with Merge Sort, and inspect interactive 3D room models.
+            </p>
+          </div>
+          <span id="resources-count-label" class="badge badge-type">Loading resources...</span>
+        </div>
+
+        <!-- Smart Closest-Capacity Recommendation Finder -->
+        <div class="glass-card gsap-reveal" style="margin-bottom:1.75rem;">
+          <h3 style="margin-bottom:0.35rem;">🎯 Smart Closest-Capacity Recommendation Engine</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:1rem;">
+            Enter your group size and preferred facilities to get the closest-capacity available resource automatically.
+          </p>
+          <form id="recommend-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;align-items:end;">
+            <div>
+              <label class="form-label" for="rec-capacity">Required Capacity</label>
+              <input type="number" id="rec-capacity" class="form-control" min="1" value="40" required />
+            </div>
+            <div>
+              <label class="form-label" for="rec-type">Preferred Type (Optional)</label>
+              <select id="rec-type" class="form-control">
+                <option value="">Any Space Type</option>
+                <option value="Classroom">Classroom</option>
+                <option value="Computer Lab">Computer Lab</option>
+                <option value="Seminar Hall">Seminar Hall</option>
+                <option value="Auditorium">Auditorium</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="rec-facilities">Facilities (Comma-separated)</label>
+              <input type="text" id="rec-facilities" class="form-control" placeholder="e.g., AC, Projector" />
+            </div>
+            <button type="submit" class="btn btn-emerald">Find Best Match</button>
+          </form>
+          <div id="recommend-results"></div>
+        </div>
+
+        <!-- Search, Filter & Sort Toolbar -->
+        <div class="glass-card gsap-reveal" style="margin-bottom:1.5rem;">
+          <div class="filter-toolbar" style="margin-bottom:1rem;">
+            <div class="pill-group">
+              <button type="button" class="filter-pill active" data-type="all">All Spaces</button>
+              <button type="button" class="filter-pill" data-type="Classroom">Classrooms</button>
+              <button type="button" class="filter-pill" data-type="Computer Lab">Computer Labs</button>
+              <button type="button" class="filter-pill" data-type="Seminar Hall">Seminar Halls</button>
+              <button type="button" class="filter-pill" data-type="Auditorium">Auditoriums</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0.85rem;">
+            <input type="text" id="resource-search" class="form-control" placeholder="Search by name, ID, building, or facility (e.g. Projector, Lab)..." />
+            <select id="resource-status-filter" class="form-control">
+              <option value="all">All Availability Statuses</option>
+              <option value="Available">Available Only</option>
+              <option value="Unavailable">Unavailable</option>
+              <option value="Maintenance">Maintenance</option>
+            </select>
+            <select id="resource-sort" class="form-control">
+              <option value="capacity:asc">Sort: Capacity (Low → High)</option>
+              <option value="capacity:desc">Sort: Capacity (High → Low)</option>
+              <option value="name:asc">Sort: Name (A → Z)</option>
+              <option value="name:desc">Sort: Name (Z → A)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Resource Cards Grid -->
+        <div id="resources-grid" class="grid-3 gsap-reveal"></div>
+      </div>
+    </main>
+
+    <!-- 3D Resource Details Modal -->
+    <div id="resource-detail-modal" class="modal-backdrop">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h3 style="color:var(--accent-cyan);">Interactive 3D Space Inspector</h3>
+          <button id="resource-modal-close" class="modal-close" aria-label="Close modal">×</button>
+        </div>
+        <div id="resource-modal-body"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Smart College Resource Management System</span>
+        <span>DSA Powered: Linear Search • Merge Sort • Hash Lookup • Closest-Capacity Fit</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="/js/three-scene.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/resources.js"></script>
+</body>
+</html>

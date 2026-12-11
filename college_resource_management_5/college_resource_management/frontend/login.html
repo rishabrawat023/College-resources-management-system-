@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Smart College Resource Management System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+  <div class="aura-orb aura-orb-1"></div>
+  <div class="aura-orb aura-orb-2"></div>
+
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand">
+          <span class="brand-icon">3D</span>
+          <span>Smart Campus <span class="brand-subtitle">Resource Engine</span></span>
+        </a>
+        <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle menu">☰</button>
+        <div id="nav-links" class="nav-links">
+          <a href="/index.html" class="nav-link">Home</a>
+          <a href="/resources.html" class="nav-link">Explore Resources</a>
+          <a href="/dashboard.html" id="nav-dashboard-link" class="nav-link" style="display:none;">Dashboard</a>
+          <a href="/bookings.html" id="nav-bookings-link" class="nav-link" style="display:none;">Bookings</a>
+          <a href="/admin.html" id="nav-admin-link" class="nav-link" style="display:none;">Admin Panel</a>
+        </div>
+        <div id="nav-actions" class="nav-actions"></div>
+      </div>
+    </nav>
+
+    <main class="auth-wrapper">
+      <div class="glass-card auth-card tilt-card gsap-reveal">
+        <h1 style="font-size:1.65rem;margin-bottom:0.3rem;">Sign In to Smart Campus</h1>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1.3rem;">
+          Access your 3D resource booking console or administrator portal.
+        </p>
+
+        <div class="tab-switcher">
+          <button type="button" class="tab-btn active" data-role="student">Student Login</button>
+          <button type="button" class="tab-btn" data-role="admin">Admin Login</button>
+        </div>
+
+        <div id="login-error-box"></div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Campus Email</label>
+            <input type="email" id="login-email" class="form-control" placeholder="student@campus.edu" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required />
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;margin-top:0.4rem;">
+            Sign In as Student
+          </button>
+        </form>
+
+        <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--glass-border);">
+          <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:0.55rem;">
+            Quick Demo Credentials:
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" id="demo-student-btn" class="btn btn-secondary btn-sm">Fill Student Demo</button>
+            <button type="button" id="demo-admin-btn" class="btn btn-secondary btn-sm">Fill Admin Demo</button>
+          </div>
+        </div>
+
+        <p style="text-align:center;color:var(--text-secondary);font-size:0.86rem;margin-top:1.25rem;">
+          New student? <a href="/register.html" style="color:var(--accent-cyan);font-weight:600;">Create an account</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Smart College Resource Management System</span>
+        <span>Secure Flask Session Authentication</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="/js/three-scene.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const App = window.SmartCampusApp;
+      const existing = await App.initPageShell({ requireAuth: false });
+      if (existing) {
+        window.location.href = existing.role === "admin" ? "/admin.html" : "/dashboard.html";
+        return;
+      }
+
+      let selectedRole = "student";
+      const submitBtn = document.getElementById("login-submit-btn");
+      const errorBox = document.getElementById("login-error-box");
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          selectedRole = btn.dataset.role;
+          submitBtn.textContent = selectedRole === "admin" ? "Sign In as Admin" : "Sign In as Student";
+        });
+      });
+
+      document.getElementById("demo-student-btn").addEventListener("click", function () {
+        document.querySelector('.tab-btn[data-role="student"]').click();
+        document.getElementById("login-email").value = "student@campus.edu";
+        document.getElementById("login-password").value = "Student@123";
+      });
+
+      document.getElementById("demo-admin-btn").addEventListener("click", function () {
+        document.querySelector('.tab-btn[data-role="admin"]').click();
+        document.getElementById("login-email").value = "admin@campus.edu";
+        document.getElementById("login-password").value = "Admin@123";
+      });
+
+      document.getElementById("login-form").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        errorBox.innerHTML = "";
+        submitBtn.disabled = true;
+
+        try {
+          const resp = await App.apiFetch("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({
+              email: document.getElementById("login-email").value.trim(),
+              password: document.getElementById("login-password").value,
+              role: selectedRole,
+            }),
+          });
+
+          App.showToast(resp.message, "success");
+          setTimeout(function () {
+            window.location.href = resp.user.role === "admin" ? "/admin.html" : "/dashboard.html";
+          }, 350);
+        } catch (err) {
+          errorBox.innerHTML = '<div class="alert-box error">' + App.escapeHtml(err.message) + "</div>";
+          submitBtn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

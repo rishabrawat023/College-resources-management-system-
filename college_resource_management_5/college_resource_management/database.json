@@ -1,0 +1,348 @@
+{
+  "users": [
+    {
+      "user_id": "USR-001",
+      "name": "Dr. Evelyn Carter",
+      "email": "admin@campus.edu",
+      "student_id": "ADMIN-001",
+      "department": "Campus Operations",
+      "role": "admin",
+      "active": true,
+      "password_hash": "scrypt:32768:8:1$DHDBozBMBg39JfpL$c7f1eca45f6fc5f475514b2712cbb91e90bd72ba9dbf2fe00ee5da6ab7999adf3858580eed28256cfa88e972bd5bfd652f4218efb17b446f6f3cbf42f5cdc401",
+      "created_at": "2026-12-11T04:05:19.168901+00:00"
+    },
+    {
+      "user_id": "USR-101",
+      "name": "Aarav Sharma",
+      "email": "student@campus.edu",
+      "student_id": "CS2026-042",
+      "department": "Computer Science",
+      "role": "student",
+      "active": true,
+      "password_hash": "scrypt:32768:8:1$U8wrIzmHqOoO1SEJ$7c99aa2082e416757a931c117ddd7d51aff83560a695b3c7f03b341667fc25330b3963c7c7f0950ef3283c96684c154594eab1256357be996b5e095c258de525",
+      "created_at": "2026-12-11T04:05:19.168901+00:00"
+    },
+    {
+      "user_id": "USR-102",
+      "name": "Maya Lin",
+      "email": "maya@campus.edu",
+      "student_id": "EC2026-019",
+      "department": "Electronics & Robotics",
+      "role": "student",
+      "active": true,
+      "password_hash": "scrypt:32768:8:1$QFAT4VAHB90FZpP5$50c7b3a7f0f7593fb5d345198d69ec3225ca672dbc66b0af08c22519e75b46e1f0d76615af52393234598a8e0c5db32dec56233273231d6fdee64733bbe2cc0d",
+      "created_at": "2026-12-11T04:05:19.168901+00:00"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "RES-101",
+      "name": "Horizon Smart Classroom A1",
+      "type": "Classroom",
+      "building": "Academic Tower A",
+      "floor": "1st Floor",
+      "capacity": 45,
+      "availability_status": "Available",
+      "available_slots": [
+        "08:00-10:00",
+        "10:00-12:00",
+        "12:00-14:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ],
+      "facilities": [
+        "AC",
+        "Projector",
+        "Smartboard",
+        "Wi-Fi"
+      ],
+      "description": "Interactive smart lecture classroom with dual-screen projection and acoustic panels."
+    },
+    {
+      "resource_id": "RES-102",
+      "name": "Beacon Lecture Studio B2",
+      "type": "Classroom",
+      "building": "Academic Tower B",
+      "floor": "2nd Floor",
+      "capacity": 65,
+      "availability_status": "Available",
+      "available_slots": [
+        "08:00-10:00",
+        "10:00-12:00",
+        "12:00-14:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ],
+      "facilities": [
+        "AC",
+        "Projector",
+        "Smartboard",
+        "Audio System"
+      ],
+      "description": "Tiered collaborative classroom ideal for workshops and core engineering lectures."
+    },
+    {
+      "resource_id": "RES-103",
+      "name": "Vertex Active Learning Room",
+      "type": "Classroom",
+      "building": "Science Wing",
+      "floor": "3rd Floor",
+      "capacity": 35,
+      "availability_status": "Available",
+      "available_slots": [
+        "09:00-11:00",
+        "11:00-13:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ],
+      "facilities": [
+        "AC",
+        "Smartboard",
+        "Wi-Fi"
+      ],
+      "description": "Modular pod classroom designed for agile student team sprints and tutorials."
+    },
+    {
+      "resource_id": "RES-201",
+      "name": "Quantum Computing Lab",
+      "type": "Computer Lab",
+      "building": "Tech Innovation Block",
+      "floor": "2nd Floor",
+      "capacity": 60,
+      "availability_status": "Available",
+      "available_slots": [
+        "08:00-10:00",
+        "10:00-12:00",
+        "12:00-14:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ],
+      "facilities": [
+        "AC",
+        "Computers",
+        "Projector",
+        "Smartboard",
+        "High-Speed Fiber"
+      ],
+      "description": "60 high-spec GPU workstations configured for AI, ML, and distributed computing labs."
+    },
+    {
+      "resource_id": "RES-202",
+      "name": "Cybersecurity & Cloud Lab",
+      "type": "Computer Lab",
+      "building": "Tech Innovation Block",
+      "floor": "3rd Floor",
+      "capacity": 40,
+      "availability_status": "Available",
+      "available_slots": [
+        "08:00-10:00",
+        "10:00-12:00",
+        "12:00-14:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ],
+      "facilities": [
+        "AC",
+        "Computers",
+        "Projector",
+        "Smartboard"
+      ],
+      "description": "Isolated sandbox lab equipped with 40 dual-monitor terminals and network racks."
+    },
+    {
+      "resource_id": "RES-203",
+      "name": "Embedded Robotics Lab",
+      "type": "Computer Lab",
+      "building": "Mechatronics Center",
+      "floor": "1st Floor",
+      "capacity": 30,
+      "availability_status": "Unavailable",
+      "available_slots": [
+        "10:00-12:00",
+        "14:00-16:00"
+      ],
+      "facilities": [
+        "AC",
+        "Computers",
+        "Smartboard",
+        "IoT Kits"
+      ],
+      "description": "Specialized hardware-in-the-loop lab undergoing firmware upgrade; waiting list active."
+    },
+    {
+      "resource_id": "RES-301",
+      "name": "Turing Executive Seminar Hall",
+      "type": "Seminar Hall",
+      "building": "Innovation Hub",
+      "floor": "4th Floor",
+      "capacity": 120,
+      "availability_status": "Available",
+      "available_slots": [
+        "08:00-10:00",
+        "10:00-12:00",
+        "12:00-14:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ],
+      "facilities": [
+        "AC",
+        "Projector",
+        "Smartboard",
+        "Dolby Audio",
+        "Livestream Rig"
+      ],
+      "description": "Glass-walled executive seminar hall for tech talks, hackathons, and thesis defenses."
+    },
+    {
+      "resource_id": "RES-302",
+      "name": "Orion Research Colloquium Hall",
+      "type": "Seminar Hall",
+      "building": "Central Library Complex",
+      "floor": "2nd Floor",
+      "capacity": 90,
+      "availability_status": "Available",
+      "available_slots": [
+        "08:00-10:00",
+        "10:00-12:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ],
+      "facilities": [
+        "AC",
+        "Projector",
+        "Audio System",
+        "Wi-Fi"
+      ],
+      "description": "Acoustic seminar hall suited for symposiums, club orientations, and guest lectures."
+    },
+    {
+      "resource_id": "RES-401",
+      "name": "Grand Nebula Auditorium",
+      "type": "Auditorium",
+      "building": "Cultural & Convocation Dome",
+      "floor": "Ground Floor",
+      "capacity": 450,
+      "availability_status": "Available",
+      "available_slots": [
+        "09:00-12:00",
+        "13:00-16:00",
+        "17:00-20:00"
+      ],
+      "facilities": [
+        "AC",
+        "Projector",
+        "Stage Lighting",
+        "Concert Audio",
+        "Green Room"
+      ],
+      "description": "Flagship 450-seat 3D acoustic auditorium with 4K laser projection and theatrical rigging."
+    },
+    {
+      "resource_id": "RES-402",
+      "name": "Aurora Mini Auditorium",
+      "type": "Auditorium",
+      "building": "Student Activity Center",
+      "floor": "1st Floor",
+      "capacity": 220,
+      "availability_status": "Maintenance",
+      "available_slots": [
+        "09:00-12:00",
+        "14:00-17:00"
+      ],
+      "facilities": [
+        "AC",
+        "Projector",
+        "Smartboard",
+        "Stage Lighting"
+      ],
+      "description": "Mid-size amphitheater undergoing acoustic calibration; join the waiting list for priority slots."
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "BKG-1001",
+      "resource_id": "RES-201",
+      "resource_name": "Quantum Computing Lab",
+      "resource_type": "Computer Lab",
+      "user_id": "USR-101",
+      "user_name": "Aarav Sharma",
+      "user_email": "student@campus.edu",
+      "date": "2026-12-12",
+      "start_time": "10:00",
+      "end_time": "12:00",
+      "attendees": 48,
+      "purpose": "Neural Networks Practical & Model Benchmarking",
+      "status": "Approved",
+      "admin_note": "Approved for CS402 lab session.",
+      "created_at": "2026-12-11T04:05:19.168901+00:00"
+    },
+    {
+      "booking_id": "BKG-1002",
+      "resource_id": "RES-301",
+      "resource_name": "Turing Executive Seminar Hall",
+      "resource_type": "Seminar Hall",
+      "user_id": "USR-101",
+      "user_name": "Aarav Sharma",
+      "user_email": "student@campus.edu",
+      "date": "2026-12-13",
+      "start_time": "14:00",
+      "end_time": "16:00",
+      "attendees": 95,
+      "purpose": "AI & Robotics Club Annual Demo Day",
+      "status": "Pending",
+      "admin_note": "",
+      "created_at": "2026-12-11T04:05:19.168901+00:00"
+    },
+    {
+      "booking_id": "BKG-1003",
+      "resource_id": "RES-101",
+      "resource_name": "Horizon Smart Classroom A1",
+      "resource_type": "Classroom",
+      "user_id": "USR-102",
+      "user_name": "Maya Lin",
+      "user_email": "maya@campus.edu",
+      "date": "2026-12-12",
+      "start_time": "14:00",
+      "end_time": "16:00",
+      "attendees": 38,
+      "purpose": "IEEE Student Chapter Study Group",
+      "status": "Approved",
+      "admin_note": "Confirmed.",
+      "created_at": "2026-12-11T04:05:19.168901+00:00"
+    },
+    {
+      "booking_id": "BKG-1004",
+      "resource_id": "RES-401",
+      "resource_name": "Grand Nebula Auditorium",
+      "resource_type": "Auditorium",
+      "user_id": "USR-101",
+      "user_name": "Aarav Sharma",
+      "user_email": "student@campus.edu",
+      "date": "2026-12-09",
+      "start_time": "09:00",
+      "end_time": "12:00",
+      "attendees": 320,
+      "purpose": "Inter-College Smart Campus Ideathon",
+      "status": "Approved",
+      "admin_note": "Completed event.",
+      "created_at": "2026-12-11T04:05:19.168901+00:00"
+    }
+  ],
+  "waiting_lists": {
+    "RES-203": [
+      {
+        "wait_id": "WAIT-501",
+        "resource_id": "RES-203",
+        "user_id": "USR-102",
+        "user_name": "Maya Lin",
+        "user_email": "maya@campus.edu",
+        "preferred_date": "2026-12-14",
+        "start_time": "10:00",
+        "end_time": "12:00",
+        "attendees": 24,
+        "purpose": "Autonomous Rover Sensor Calibration",
+        "joined_at": "2026-12-11T04:05:19.168901+00:00"
+      }
+    ]
+  }
+}
